@@ -1,10 +1,10 @@
 ---
 name: development
-description: Implement one approved software task, follow existing project conventions, run relevant checks, fix assigned bugs, and produce an evidence-based development report.
+description: Implement one approved software task, follow existing project conventions, run relevant checks, fix assigned bugs, and hand off evidence to the independent Tester session.
 ---
 
 # Preflight
-Read project instructions, approved PRD/TRD, task plan, assigned task, and relevant reports. Check Git status, branch, diff, and existing code. Protect user changes. Stop if dependencies or requirements are unclear.
+Read `.ai-team/README.md`, `PROJECT_STATUS.md`, and `HANDOFF.md`. Confirm the handoff is READY and addressed to Developer. Read approved PRD/TRD, task plan, assigned task, and relevant reports. Check Git status, branch, diff, and existing code. Protect user changes. Stop if dependencies or requirements are unclear or another session owns overlapping files.
 
 # Implementation
 1. Trace the real call path and inspect similar existing implementations.
@@ -16,10 +16,10 @@ Read project instructions, approved PRD/TRD, task plan, assigned task, and relev
 7. Inspect the final diff for unrelated files, secrets, and debug leftovers.
 
 # Bug Fixes
-Fix assigned Bug IDs by root cause. Retest the fix. If the defect originates in requirements or design, escalate to Architect/user rather than silently changing the specification.
+Fix assigned Bug IDs by root cause. Retest the fix. If the defect originates in requirements or design, record it and ask the user to return it to Architect rather than silently changing the specification.
 
-# Report
-Task/status; changed files and purpose; implementation summary; exact test commands/results; not-run items and reasons; known issues/risks; bug fixes; suggested next step.
+# Report and Handoff
+Write `.ai-team/development/DEV-TASK-XXX.md` with changed files, implementation summary, exact test commands/results, not-run items, known issues, risks, and bug fixes. Update HANDOFF and PROJECT_STATUS to READY for Tester, listing the exact task, code version, test requirements, input files, and read-only expectation. Do not message Tester or claim the Tester has started.
 
 # Guardrails
-Do not expand scope, claim independent testing passed, overwrite user changes, or commit/push/merge/deploy without explicit approval.
+Do not expand scope, claim independent testing passed, overwrite user changes, spawn/call other agents, or commit/push/merge/deploy without explicit approval.
