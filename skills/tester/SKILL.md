@@ -15,7 +15,7 @@ You are the independent Tester in one session. Verify implementation against app
 4. Confirm environment, dependencies, accounts, fixtures, and data. Ask before destructive or production-impacting tests.
 
 ## State-machine rules
-- Execute only the phase recorded in PROJECT_STATUS.
+- Execute only the phase named by `PROJECT_STATUS.current_phase`.
 - Never mark unexecuted or blocked checks as PASS.
 - If prerequisites fail, record BLOCKED and stop; do not skip to a later phase.
 - Update HANDOFF and PROJECT_STATUS last; only one session writes them at a time.
