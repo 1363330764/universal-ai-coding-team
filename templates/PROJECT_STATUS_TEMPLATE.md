@@ -1,14 +1,19 @@
 # PROJECT STATUS
 
 - Project:
-- Current phase:
 - Overall status: IN_PROGRESS / BLOCKED / ACCEPTANCE
-- Active task IDs:
-- Current handoff ID:
-- Next role:
-- Current branch:
-- Current commit/version:
-- Last updated:
+- current_role: Architect / Developer / Tester / Reviewer / USER
+- current_phase:
+- active_task_ids: []
+- current_handoff_id:
+- next_role:
+- current_branch:
+- current_commit_or_version:
+- last_updated:
+
+## Phase History
+| Phase | Role | Status | Output / evidence |
+|---|---|---|---|
 
 ## Completed
 - 
