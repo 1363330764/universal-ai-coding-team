@@ -1,10 +1,12 @@
 # PROJECT STATUS
 
 - Project:
-- Overall status: IN_PROGRESS / BLOCKED / ACCEPTANCE
-- current_role: Architect / Developer / Tester / Reviewer / USER
+- Overall status: NOT_STARTED / IN_PROGRESS / WAITING_FOR_USER / BLOCKED / ACCEPTANCE
+- current_role: USER / Architect / Developer / Tester / Reviewer
 - current_phase:
+- phase_status: NOT_STARTED / IN_PROGRESS / WAITING_FOR_USER / BLOCKED / DONE
 - active_task_ids: []
+- completed_task_ids: []
 - current_handoff_id:
 - next_role:
 - current_branch:
@@ -12,8 +14,8 @@
 - last_updated:
 
 ## Phase History
-| Phase | Role | Status | Output / evidence |
-|---|---|---|---|
+| Phase ID | Role | Started | Completed | Status | Output / evidence |
+|---|---|---|---|---|---|
 
 ## Completed
 - 
