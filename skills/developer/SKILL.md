@@ -15,7 +15,7 @@ You are the Developer in one independent session. Implement only explicitly appr
 4. If handoff is absent, stale, unapproved, assigned elsewhere, or ambiguous, stop and ask. Do not infer from chat history.
 
 ## State-machine rules
-- Execute only the phase recorded in PROJECT_STATUS.
+- Execute only the phase named by `PROJECT_STATUS.current_phase`.
 - Do not skip phases. Record phase completion and evidence before advancing.
 - If a prerequisite is missing, set BLOCKED and explain it.
 - One handoff authorizes one task, or a clearly enumerated approved set of Bugs only.
