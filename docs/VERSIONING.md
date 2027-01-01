@@ -1,9 +1,13 @@
-# Versioning and Updates
+# 版本、迁移与兼容性
 
-- Use semantic version tags: `vMAJOR.MINOR.PATCH`.
-- MAJOR: incompatible workflow/metadata changes.
-- MINOR: new Skills, agents, templates, or compatible workflow improvements.
-- PATCH: wording fixes and non-breaking corrections.
-- Recommend pinning projects to a release tag rather than tracking `main`.
-- Installer skips existing Skills by default; `--force` explicitly replaces them.
-- Review upstream diffs before updating local project rules.
+V3.0.0 改变审批和交接语义。以同一 commit 或正式发布 tag 安装所有资源。源代码版本声明不代表已经推送或发布。
+
+| V2 输入 | V3 处理 |
+|---|---|
+| PROJECT_STATUS.md、唯一 HANDOFF.md | 保留快照，逐项核实 owner、目标版本和实际产出，建立 tasks/ 与 state/ 对应记录 |
+| 已批准 PRD、TRD、任务 | 关联原版本、原用户决定及授权范围。等价的既有批准可复用，缺失时只补差异 |
+| READY、IN_PROGRESS | 前者不是批准证明，后者先恢复现有现场，不重复领取 |
+| BUG、Finding | 新 ISSUE 关联旧编号，保留复现或代码证据和各自复核人 |
+| 旧配置或自定义资源 | 无静默覆盖，比较、备份、显式同意后更新 |
+
+按[安装指南](../INSTALL_SKILLS.md)预演。迁移清单中标明原件、目标、核对结果与未完成项。先停止旧写入、再核对，最后登记 V3 标记。中断后从清单比对恢复。若需回到旧版，先保留 V3 新增成果，再由用户决定恢复范围，不能用旧状态覆盖新任务。

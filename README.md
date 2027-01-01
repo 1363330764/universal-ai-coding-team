@@ -1,53 +1,43 @@
-# Universal AI Coding Team
+# Universal AI Coding Team · V3.0
 
-跨 AI 编程工具的软件工程协作规范，采用 **4 个独立角色会话 + 4 个角色 Skill + 阶段状态机 + 共享文档交接**。不绑定某一家模型或 IDE。
+四个长期会话分别担任架构师、开发、测试和审查。用户直接给目标会话下指令，各会话用同一个项目的 `.ai-team/` 交接。Markdown 即可运行，可选 Python 工具核对版本、领取和恢复。无需后台服务或主 Agent。
 
-## 核心协作方式
-- 只有四个角色 Skill：`architect`、`developer`、`tester`、`reviewer`。
-- 一个独立会话固定一个角色，只加载一个对应 Skill。
-- 每个 Skill 内含该角色完整的有序阶段流程；每次只执行共享状态指定的当前阶段，不跳阶段。
-- 不设 Lead/Supervisor/主 Agent；Agent 不创建子 Agent，也不直接向其他会话发送消息。
-- 用户负责切换会话、确认阶段成果和决定下一步。
-- Agent 之间只通过当前项目的 `.ai-team/` 共享文档交接。聊天历史不是交接依据。
+## 快速开始
 
-## 四个角色
-| Skill | 角色职责 | 内部阶段 |
-|---|---|---|
-| `architect` | 需求澄清、PRD、项目分析、TRD、任务拆分 | 需求发现 → PRD审批 → 项目分析 → TRD审批 → 任务规划 → Developer交接 |
-| `developer` | 已批准任务开发、自测、Bug修复 | 任务接收 → 代码检查 → 实现 → 自检 → 开发报告/Tester交接 |
-| `tester` | 独立测试、Bug报告、复测、回归 | 测试接收 → 用例设计 → 执行 → Bug报告 → 交接 → 复测/最终回归 |
-| `reviewer` | 只读代码审查 | 审查接收 → 需求上下文核对 → 技术审查 → 报告 → 交接 |
+在目标项目根目录运行任意一种安装方式，路径替换为本工具仓库实际位置。默认目标为 `.agents/skills`，先按宿主支持的目录调整。也可将离线包内四个角色目录整体复制到项目的技能目录。
 
-## 阶段如何保证顺序
-每个 Skill 都定义阶段顺序、进入条件、允许/禁止动作、输出物、退出条件和下一状态。Agent 每次开工读取 `.ai-team/PROJECT_STATUS.md` 与 `HANDOFF.md`，只执行 `current_phase` 指定阶段。条件不满足时必须 WAITING_FOR_USER 或 BLOCKED，不能自行跳过。详细规则见 [ROLE_SKILL_STATE_MACHINE.md](docs/ROLE_SKILL_STATE_MACHINE.md)。
+```powershell
+& 'D:\tools\universal-ai-coding-team\scripts\install.ps1'
+```
+```bash
+bash /path/to/universal-ai-coding-team/scripts/install.sh
+```
 
-## 一句话安装
-在支持 GitHub 读取和项目文件写入的 AI 编程工具中发送：
+[安装、离线使用与升级](INSTALL_SKILLS.md) · [给 AI 的入口](AGENT_ENTRY.md) · [使用示例](docs/EXAMPLES.md) · [工具与手工记录](docs/TOOLING.md)
 
-> 请按照仓库的 `INSTALL_SKILLS.md`，把四个角色 Skills 安装到当前项目，不要克隆整个仓库，不要覆盖已有 Skills：https://github.com/1363330764/universal-ai-coding-team
+新建四个独立会话，分别声明角色。每次只使用本角色的 Skill。按任务选起点，可直接使用下列指令。
 
-## 总体流程
-用户提出需求 → Architect 澄清并输出 PRD → 用户批准 → Architect 分析代码库并输出 TRD → 用户批准 → Architect 拆分任务和测试任务 → 用户批准 → Developer 开发 → Tester 独立测试 → Bug 时 Developer 修复、Tester 复测 → Reviewer 只读审查 → Tester 最终回归 → 用户验收。
+| 会话 | 第一句话示例 |
+|---|---|
+| [Architect](skills/architect/SKILL.md) | 你是架构师。为现有系统增加用户导出功能，先查项目，再和我确认需求。 |
+| [Developer](skills/developer/SKILL.md) | 你是开发。按状态筛选后总数不对，先调查，等我确认方案再改。 |
+| [Tester](skills/tester/SKILL.md) | 你是测试。验证刚交付的分页修复，重点检查空结果和权限范围。 |
+| [Reviewer](skills/reviewer/SKILL.md) | 你是审查。检查当前工作区的导出权限改动，指出触发条件和影响。 |
 
-## 项目交接目录
-项目启动时按需建立 `.ai-team/`：
-- `README.md`：当前项目协作入口
-- `PROJECT_STATUS.md`：当前阶段和任务状态
-- `HANDOFF.md`：唯一有效交接
-- `DECISIONS.md`：用户确认的决策
-- `requirements/`、`architecture/`、`tasks/`、`development/`、`testing/`、`reviews/`：各角色成果
+## 两条日常路径
 
-模板见 `templates/`，详细规则见 `workflows/INDEPENDENT_SESSION_COLLABORATION.md` 和 `docs/ROLE_SKILL_STATE_MACHINE.md`。
+**小修复**　开发先调查并提出范围、分支建议和验证方案。用户确认后开发与自测。不要求先补整套 PRD、TRD。完成后开发给出理由，用户选择直接验收、测试、审查或两者。
 
-## 目录
-- `skills/architect/`、`skills/developer/`、`skills/tester/`、`skills/reviewer/`：四个完整角色 Skills。
-- `agents/`：四个独立会话角色说明。
-- `workflows/`：协作工作流和交接规范。
-- `docs/ROLE_SKILL_STATE_MACHINE.md`：四个角色统一的阶段状态机规则。
-- `templates/`：PRD、TRD、任务、测试、审查及交接模板。
-- `adapters/`：工具特定配置指南。
-- `scripts/`：安装及校验脚本。
-- `INSTALL_SKILLS.md`：AI 工具自助安装指南。
+**新功能**　架构师先调查并澄清。第一次审批需求和验收标准，第二次审批完整技术方案与全部批次。架构师交付后待命。开发在指定批次内按依赖连续工作，每批结束停下。用户决定是否进入下一批。
 
-## 兼容性
-不同工具的 Skills 目录、会话持久性和文件访问能力不同。只要多个会话能访问同一项目文件，就可以按共享文档交接。并行写入仍需遵守文件所有权和 Git 隔离规则。
+**交接**　直接切换目标会话下指令。不用回上游回复，不靠其他会话的聊天记录。任务不唯一时再选。用户验收不包含提交、推送、合并或部署。
+
+**返工**　确认的代码缺陷交开发修复，原角色复测或复审。用户明确要求暂缓时保留为未解决的遗留问题，其他无关任务可以继续。
+
+**有限并行**　测试与审查可针对同一固定版本并行，各写报告。公共状态串行登记。验证期间不改码、不切分支。独立新需求可另行分析。角色约定不能提供操作系统级权限隔离。
+
+## 维护与验证
+
+- [全流程及责任](workflows/DEVELOPMENT_WORKFLOW.md) · [共享协议](workflows/INDEPENDENT_SESSION_COLLABORATION.md) · [状态转换](docs/ROLE_SKILL_STATE_MACHINE.md)
+- [模板](templates/) · [工具适配](adapters/README.md) · [版本变化](CHANGELOG.md) · [发布检查](docs/RELEASE_CHECKLIST.md)
+- 开发者在本仓库运行 `python scripts/validate.py` 和 `python -B -m unittest discover -s tests -v`。测试只操作临时项目，不向远端发送内容。

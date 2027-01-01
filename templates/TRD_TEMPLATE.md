@@ -1,16 +1,8 @@
-# TRD — Feature Name
-
-- Status: DRAFT / NEEDS_CONFIRMATION / APPROVED
-- Related PRD:
-
-## Existing architecture evidence
-## Target architecture and module responsibilities
-## Database schema, constraints, indexes, migration and rollback
-## API/event contracts
-## Authorization and data isolation
-## Transactions, concurrency and idempotency
-## Errors, logging and observability
-## Security and privacy
-## Performance and compatibility
-## Test strategy
-## Risks, trade-offs and open questions
+# 技术方案 · 编号与版本
+- 已批准 PRD / 调查证据 / 复用能力
+- 备选设计与取舍 / 模块及调用路径
+- 接口契约、数据模型、迁移、兼容与回滚
+- 权限、隔离、隐私、事务、并发与幂等
+- 性能、异常、日志与观测
+- 测试映射、批次计划、风险与未决项
+- 用户第二次审批（方案及全部任务的具体范围）

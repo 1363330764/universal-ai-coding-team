@@ -1,6 +1,6 @@
-# Confirmed Decisions
+# 用户决定
 
-Record only decisions explicitly confirmed by the user.
+| 编号 | 时间 | 对象与版本 | 用户实际决定 | 范围及例外 | 依据 | 取代的决定 |
+|---|---|---|---|---|---|---|
 
-| ID | Date | Topic | Decision | Rationale / context | Related documents |
-|---|---|---|---|---|---|
+需求批准、方案与批次批准、直接修复、分支操作、暂缓、验收及发布分别记录。

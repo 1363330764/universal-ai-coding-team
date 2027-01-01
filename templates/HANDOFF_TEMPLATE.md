@@ -1,48 +1,9 @@
-# HANDOFF
+# 交接摘要 · 可附在报告末尾
 
-- handoff_id: HO-001
-- status: DRAFT
-- from_role:
-- to_role:
-- phase:
-- task_ids: []
-- updated_at:
-- user_approval: PENDING / APPROVED / NOT_REQUIRED
-- target_branch:
-- target_commit_or_version:
+- 任务 / 批次 / 来源角色 / 输出路径及修订
+- 工作区 / 分支 / 基线 / 实际版本 / 变更范围
+- 批准记录 / 限制 / 输入文件 / 验收要求
+- 状态 / 证据 / 未决事项 / 下一步建议
+- 用户选择与接收方登记（收到指令后填写）
 
-## Requested action
-What exactly is the receiving role authorized to do?
-
-## Entry conditions
-- [ ] Required previous phase is complete
-- [ ] Required user approval is recorded
-- [ ] Target code version is identified
-- [ ] Required inputs are available
-
-## Input files
-| Path | Version / status | Why required |
-|---|---|---|
-
-## Allowed write paths
-- 
-
-## Forbidden scope
-- 
-
-## Acceptance criteria
-- [ ] 
-
-## Expected outputs
-- 
-
-## Dependencies and blockers
-- 
-
-## Risks / concurrency notes
-- 
-
-## Next step for user
-Which independent session should the user open, and what exact instruction should they give it?
-
-Valid status: DRAFT / WAITING_FOR_USER / READY / IN_PROGRESS / BLOCKED / DONE. READY is valid only when all entry conditions are satisfied.
+摘要不代替 state/ 记录。无需预指派收件人。

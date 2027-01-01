@@ -1,18 +1,8 @@
-# TEST-XXX Report
+# 测试计划与报告 · 任务及批次
+- 目标与实际版本（开始/结束） / 工作区 / 环境 / 范围 / 假设
 
-- Related task:
-- Version/branch:
-- Environment:
+| 用例 | 验收项 | 前提及脱敏步骤 | 预期 | 实际 | 结果 | 证据 | ISSUE |
+|---|---|---|---|---|---|---|---|
 
-## Scope
-| Case ID | Preconditions | Steps/input | Expected | Actual | Status | Evidence |
-|---|---|---|---|---|---|---|
-
-Statuses: PASS / FAIL / BLOCKED / NOT RUN.
-
-## Bugs
-| Bug ID | Severity | Symptom | Reproduction | Evidence | Status |
-|---|---|---|---|---|---|
-
-## Untested areas and risks
-## Conclusion
+PASS / FAIL / BLOCKED / NOT RUN。未要求的检查另记 NOT_REQUIRED。
+- 未查范围与风险 / 复测前后 / 回归范围 / 下一步

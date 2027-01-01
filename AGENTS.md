@@ -1,13 +1,9 @@
-# Universal AI Coding Team — Project Rules
+# Universal AI Coding Team · 项目规则
 
-- Understand the existing project before proposing implementation.
-- Clarify requirements and obtain user approval for PRD, technical design, and task plan before coding.
-- Never guess business rules, API contracts, database schema, or execution commands; mark unknowns as OPEN.
-- Follow existing architecture and conventions; avoid unrelated refactors.
-- Before changes, inspect Git status, branch, and existing diff; protect user changes.
-- Implement only approved task scope.
-- Run relevant tests/builds and record exact commands and actual results; unexecuted checks are not passing.
-- Tester and Reviewer are read-only by default.
-- Bugs require reproducible steps and evidence.
-- Do not commit secrets or sensitive data.
-- Without explicit user approval, do not deploy to production, write/delete production data, run irreversible migrations, force Git operations, commit, push, or merge.
+- 先读项目指令和现状。只使用用户指定的一个角色，不创建或调度其他角色。遵守项目审批与更严格的权限约束。
+- 只读任务可直接接收。新功能先确认需求与验收标准，再一次批准完整技术设计与所有批次。开发直单先调查、提出修改与验证方案，确认后才能修改。复用有效批准，越界须重新确认。
+- 指定批次内按依赖连续执行，每批完成停下。用户在目标会话明确指派即可领取。不能从旧交接、沉默或审批草稿推断授权。
+- 保护已有改动和暂存区。开发先检查工作区和版本，提出分支建议。禁止未经明确授权的分支变更、暂存、提交、拉取、推送、合并、强制 Git 操作、部署及破坏性数据操作。
+- Tester 和 Reviewer 对产品只读。允许写获授权的角色报告和共享记录。验证期间不得在同一工作区改码或切分支。仅相同版本的互不干扰验证可并行。
+- 如实记录脱敏后的命令、退出码、结果、限制和版本证据，未执行或阻塞不得宣称通过。缺陷由开发修复、原角色复核。用户暂缓不等于解决或验收。不记录秘密。
+- 本工具仓库维护时保持四个 Skill 与模板、共享协议、安装器和角色适配一致。提交前执行 scripts/validate.py 与 tests 下的测试。

@@ -1,15 +1,10 @@
-# Code Review Report
+# 审查报告 · 任务或独立目标
 
-- Base:
-- Head:
-- Scope:
-- Date:
+- Base / Head / 工作区变更 / 版本核对
+- 范围与已有验收依据 / 测试证据及局限
 
-## Findings
-| ID | Severity | File:line | Trigger | Impact | Recommendation |
-|---|---|---|---|---|---|
+| ISSUE | 严重度 | 文件及行号 | 触发与影响 | 证据 | 关联需求 | 复核 |
+|---|---|---|---|---|---|---|
 
-## Review coverage
-## Not reviewed / residual risks
-## Recommendation
-BLOCK MERGE / CONDITIONAL / NO BLOCKING FINDINGS
+- 未查范围 / 剩余风险 / 下一步
+- BLOCK_MERGE / CONDITIONAL / NO_BLOCKING_FINDINGS

@@ -1,11 +1,9 @@
-# Release Checklist
+# 发布前检查
 
-- [ ] Run `python scripts/validate.py`.
-- [ ] Verify every Skill has valid `name` and `description` frontmatter.
-- [ ] Verify all agent role definitions agree with the workflow.
-- [ ] Test install.sh on a clean temporary target.
-- [ ] Test install.ps1 on Windows PowerShell.
-- [ ] Check no credentials, tokens, private URLs, or user data are included.
-- [ ] Update CHANGELOG.md.
-- [ ] Review tool adapter documentation against current official docs.
-- [ ] Tag release using `vMAJOR.MINOR.PATCH`.
+- [ ] python scripts/validate.py 和 python -B -m unittest discover -s tests -v
+- [ ] Bash 与 PowerShell 在空目录、已有本地文件、路径含空格时验证
+- [ ] 按 INSTALL_SKILLS.md 生成离线目录后用 --installed 比对
+- [ ] 检查无 Python 路径和旧状态恢复，注明实测与未测环境
+- [ ] 不打包 .git、缓存、.ai-team、凭据、用户数据与测试临时目录
+- [ ] 版本说明、迁移、角色与适配器一致
+- [ ] 分别获得需要的提交、推送、打 tag、发布授权

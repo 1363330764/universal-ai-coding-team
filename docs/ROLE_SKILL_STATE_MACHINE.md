@@ -1,68 +1,30 @@
-# Role Skill State Machine
+# 任务、领取与结论 · V3.0
 
-## Why this exists
-The repository has exactly four role Skills. Each Skill is self-contained and contains all phases for its role. A Skill is a role playbook, not an instruction to perform every phase at once.
+同一角色内部按顺序完成适用步骤并逐项留证。用户决定、阻塞、角色切换和批次结束才是停点。项目索引不充当唯一会话锁。
 
-## Four role mapping
-| Independent session | Load exactly one Skill | Responsibility |
+## 业务状态
+
+| 当前状态 | 事件与条件 | 下一状态 |
 |---|---|---|
-| Architect | `skills/architect/SKILL.md` | Requirement discovery, PRD, project analysis, TRD, task planning |
-| Developer | `skills/developer/SKILL.md` | Approved implementation and assigned Bug fixes |
-| Tester | `skills/tester/SKILL.md` | Independent tests, Bug reports, retest, regression |
-| Reviewer | `skills/reviewer/SKILL.md` | Read-only review |
+| 新请求 | 架构师输出 PRD 或开发直单给出简版方案 | 待审批 |
+| 待审批 | 架构师第一次审批通过 | 完整设计与批次拆分，待第二次审批 |
+| 待审批 | 直单范围批准或第二次审批通过 | 按依赖判定可开发或阻塞 |
+| 可开发 | 用户指派，分支与工作区允许 | 进行中 |
+| 进行中 | 开发完成并报告实际结果 | 待决定，批内下项按明确依赖继续 |
+| 待决定 | 用户指定额外验证 | 按角色分别验证 |
+| 独立请求 | 指定测试对象或审查差异 | 只验证指定对象，不改其他任务 |
+| 验证中 | 确认缺陷 | 待修复，按 ISSUE 处理 |
+| 任意阶段 | 缺少环境、必要授权、版本冲突 | 阻塞，保留恢复点，解除后回原步骤 |
+| 待修复 | 用户明确要求暂停修复 | 遗留，保持未解决，可恢复 |
+| 待修复 | 开发按已批范围修复并自测 | 待复核，原来源逐项核实 |
+| 待复核 | 仍失败或复核全部完成 | 待修复或待决定 |
+| 待决定 | 用户明确验收相应版本、约定条件满足 | 该对象已验收，不发布 |
+| 已批准、已验收 | 需求或版本改变 | 保留旧证据，重新评估影响，另记新版本 |
 
-## How a role decides what to do
-At the beginning of every work session:
-1. Read `.ai-team/PROJECT_STATUS.md` and `.ai-team/HANDOFF.md`.
-2. Read the role's own Skill and every referenced input document.
-3. Match `current_role`, `current_phase`, `to_role`, handoff status, task approval, target code version, and allowed write paths.
-4. Execute only the phase named by `current_phase`.
-5. Do not infer the phase from conversation history and do not execute another role's work.
+## 执行记录
 
-## Phase execution contract
-Every phase must specify:
-- **Entry conditions:** required previous phase, documents, approvals, and code version.
-- **Allowed actions:** what this role may do now.
-- **Forbidden actions:** what must not happen in this phase.
-- **Outputs:** exact documents, code changes, and evidence.
-- **Exit criteria:** objective conditions that prove the phase is complete.
-- **Next state:** next phase, waiting state, blocked state, or next role.
+业务状态和占用分开。空闲时可登记一个开发者，也可登记同任务、同版本的测试和审查各一人。验证期间不得改码或切分支。每次写入校验 revision。暂停先保存实际进度，恢复核对原 owner、现场与审批。报告完成即释放本人占用，释放不等于通过。取消开发留下 INCOMPLETE，不能测试为新交付。详见[工具及无脚本路径](TOOLING.md)。
 
-A phase transition is legal only when all exit criteria are satisfied. Write outputs first, then update the shared status files. Never mark a phase complete merely because the model generated a response.
+## 证据
 
-## Approval gates
-- PRD must be explicitly approved before Architect starts project-specific technical design.
-- TRD must be explicitly approved before task planning.
-- Task plan and task scope must be explicitly approved before Developer changes product code.
-- Tester must test the exact code version identified in the handoff.
-- Critical/High review findings must be fixed or explicitly accepted by the user.
-- User alone decides commit, push, merge, deployment, and destructive operations.
-
-## Shared state
-`PROJECT_STATUS.md` is the current state snapshot. `HANDOFF.md` is the one currently authorized transfer of work. `DECISIONS.md` records only decisions explicitly confirmed by the user.
-
-Recommended fields:
-- `current_role`: USER / Architect / Developer / Tester / Reviewer
-- `current_phase`: exact phase ID from the role Skill
-- `phase_status`: NOT_STARTED / IN_PROGRESS / WAITING_FOR_USER / BLOCKED / DONE
-- `current_handoff_id`, `next_role`, `active_task_ids`
-- `current_branch`, `current_commit_or_version`
-- `user_decisions_required`, `blockers`, `last_updated`
-
-HANDOFF must specify from/to role, phase, task IDs, approval, target version, inputs, requested action, allowed/forbidden paths, acceptance criteria, expected outputs, blockers, and the next instruction for the user.
-
-## State meanings
-- `DRAFT`: being prepared; not executable.
-- `WAITING_FOR_USER`: an explicit user decision or approval is required.
-- `READY`: all entry conditions are met; receiving role may start.
-- `IN_PROGRESS`: receiving role has started the authorized work.
-- `BLOCKED`: missing prerequisite or unresolved conflict; no forward progress.
-- `DONE`: this handoff/phase is complete; it does not mean the whole project is released.
-
-Test results: `PASS` only with execution evidence; `FAIL` requires a demonstrated mismatch; `BLOCKED` and `NOT RUN` are never PASS.
-
-## No supervisor / manual handoff
-No Agent invokes or messages another session. The current role writes its report, updates HANDOFF and PROJECT_STATUS as the final operation, tells the user which session to open and what to ask, then stops. The user switches sessions.
-
-## Concurrency
-Only one session may write `HANDOFF.md` and `PROJECT_STATUS.md` at a time. Role output directories have role ownership. Overlapping product-code work is serialized unless separate worktrees/branches are used.
+执行并符合预期才是 PASS。FAIL、BLOCKED、NOT RUN 和 NOT_REQUIRED 各自独立。约定必测项未满足不能推荐正常验收。未要求的额外验证无需强制启动。审查无阻断发现不能替代测试，单任务通过不能替代整批或整版验收。

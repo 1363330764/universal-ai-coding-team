@@ -1,22 +1,16 @@
-# TASK-XXX — Task Name
+# TASK-001 · 标题
 
-- Status: TODO
-- Related PRD requirements:
-- Related TRD sections:
-- Mapped test task(s): TEST-XXX
+- 来源 / 需求版本 / 批次 / 状态
+- 目标 / 预期与实际 / 调查依据 / 关联 ISSUE
+- 方案 / 允许路径 / 禁止范围 / 风险与回滚
+- 依赖与开工条件 / 批准记录 / Git 建议与授权
+- 工作区与改前状态 / 完成版本 / 执行记录 / 最新恢复点
+- 需要的测试与审查 / 报告 / 遗留问题 / 用户下一步决定
 
-## Goal
-## In scope
-## Out of scope
-## Dependencies
-## Likely modules/files (verify before editing)
-## Implementation steps
-## Acceptance criteria
-- [ ] Verifiable criterion
-## Test requirements
-## Risks and rollback
-## Definition of done
-- [ ] Code complete
-- [ ] Relevant checks executed
-- [ ] Docs updated
-- [ ] Development report written
+| 验收项 | 适用版本 | 测试 ID 与预期 | 必测 | 实际结果及证据 |
+|---|---|---|---|---|
+
+## 完成条件
+- [ ] 变更符合范围并有逐项自测证据
+- [ ] 指定验证已完成，阻塞已解除
+- [ ] 记录本任务明确验收的对象与版本

@@ -1,46 +1,48 @@
 #!/usr/bin/env bash
-set -Eeuo pipefail
+set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-TARGET=".agents/skills"
-FORCE=0
-ONLY=""
-
-while [[ $# -gt 0 ]]; do
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+target=.agents/skills
+only=
+force=0
+while (($#)); do
   case "$1" in
-    --target) TARGET="$2"; shift 2 ;;
-    --skill) ONLY="$2"; shift 2 ;;
-    --force) FORCE=1; shift ;;
-    -h|--help)
-      echo "Usage: bash scripts/install.sh [--target PATH] [--skill NAME] [--force]"
-      exit 0 ;;
+    --target) target="${2:?missing target}"; shift 2 ;;
+    --skill) only="${2:?missing role}"; shift 2 ;;
+    --force) force=1; shift ;;
+    -h|--help) echo 'bash scripts/install.sh [--target PATH] [--skill ROLE] [--force]'; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
+case "$only" in ''|architect|developer|tester|reviewer) ;; *) echo 'Unknown role' >&2; exit 2 ;; esac
 
-DEST="$TARGET"
-[[ "$DEST" = /* ]] || DEST="$PWD/$DEST"
-mkdir -p "$DEST"
-
-count=0
-for src in "$ROOT"/skills/*; do
-  [[ -d "$src" ]] || continue
-  name="$(basename "$src")"
-  [[ -n "$ONLY" && "$name" != "$ONLY" ]] && continue
-  [[ -f "$src/SKILL.md" ]] || continue
-  out="$DEST/$name"
-  if [[ -e "$out" && "$FORCE" -ne 1 ]]; then
-    echo "SKIP existing: $out (use --force to replace)"
-    continue
+copy_resource() {
+  local src="$1" dst="$2"
+  if [[ -L "$dst" || ( -e "$dst" && ! -f "$dst" ) ]]; then
+    echo "Unsafe target: $dst" >&2; exit 1
   fi
-  rm -rf "$out"
-  cp -R "$src" "$out"
-  echo "INSTALLED: $out"
-  count=$((count+1))
-done
+  if [[ -e "$dst" && "$force" != 1 ]]; then echo "Conflict: $dst" >&2; exit 1; fi
+  if [[ -e "$dst" && "$src" -ef "$dst" ]]; then echo 'Source is target' >&2; exit 1; fi
+  cp -- "$src" "$dst"
+}
 
-if [[ -n "$ONLY" && "$count" -eq 0 ]]; then
-  echo "Skill not found or already exists: $ONLY" >&2
-  exit 1
-fi
-echo "Done. Installed $count skill(s) into $DEST"
+mkdir -p -- "$target"
+target="$(cd "$target" && pwd -P)"
+if [[ "$target" = "$(cd "$root/skills" && pwd -P)" ]]; then echo 'Source is target' >&2; exit 1; fi
+for role in architect developer tester reviewer; do
+  if [[ -n "$only" && "$only" != "$role" ]]; then continue; fi
+  out="$target/$role"
+  if [[ -e "$out" && "$force" != 1 ]]; then echo "SKIP $role"; continue; fi
+  for dir in "$out" "$out/references" "$out/references/templates" "$out/scripts"; do
+    if [[ -L "$dir" ]]; then echo "Linked directory: $dir" >&2; exit 1; fi
+    mkdir -p -- "$dir"
+  done
+  copy_resource "$root/workflows/INDEPENDENT_SESSION_COLLABORATION.md" "$out/references/PROTOCOL.md"
+  copy_resource "$root/docs/TOOLING.md" "$out/references/TOOLING.md"
+  for f in "$root"/templates/*_TEMPLATE.md; do
+    copy_resource "$f" "$out/references/templates/${f##*/}"
+  done
+  copy_resource "$root/scripts/team.py" "$out/scripts/team.py"
+  copy_resource "$root/skills/$role/SKILL.md" "$out/SKILL.md"
+  echo "INSTALLED $role"
+done

@@ -1,18 +1,7 @@
-# PRD — Feature Name
+# 需求 · 编号与版本
+- 用户与目标 / 现状证据 / 范围与排除项
+- 流程与权限 / 数据状态 / 异常与非功能约束
+- 未决问题与假设 / 用户第一次审批依据
 
-- Status: DRAFT / NEEDS_CONFIRMATION / APPROVED
-- Version:
-
-## Background and business goals
-## User roles and permissions
-## In-scope features
-## Out of scope
-## Core workflows
-## Functional requirements
-| ID | Requirement | Priority | Acceptance criteria |
-|---|---|---|---|
-## Data and state rules
-## Error and edge cases
-## Non-functional requirements
-## Confirmed decisions
-## Open questions
+| 需求 ID | 行为 | 边界 | 验收项 ID | 可测标准 |
+|---|---|---|---|---|

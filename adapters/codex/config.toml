@@ -1,6 +1,2 @@
-[agents]
-enabled = true
-max_concurrent_threads_per_session = 4
-
-# 默认继承主会话模型和推理配置。
-# 确认当前 Codex 可用模型名称后，再按需配置 default_subagent_model。
+# V3 uses four user-opened sessions. No global setting is required.
+# Keep the host's own settings. Never overwrite an existing project config.

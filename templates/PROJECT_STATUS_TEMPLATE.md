@@ -1,34 +1,6 @@
-# PROJECT STATUS
+# 项目索引
 
-- Project:
-- Overall status: NOT_STARTED / IN_PROGRESS / WAITING_FOR_USER / BLOCKED / ACCEPTANCE
-- current_role: USER / Architect / Developer / Tester / Reviewer
-- current_phase:
-- phase_status: NOT_STARTED / IN_PROGRESS / WAITING_FOR_USER / BLOCKED / DONE
-- active_task_ids: []
-- completed_task_ids: []
-- current_handoff_id:
-- next_role:
-- current_branch:
-- current_commit_or_version:
-- last_updated:
+| 需求与批次 | 任务 | 业务状态 | 执行记录及修订 | 依赖及阻塞 | 当前版本 | 报告 | 用户待决 |
+|---|---|---|---|---|---|---|---|
 
-## Phase History
-| Phase ID | Role | Started | Completed | Status | Output / evidence |
-|---|---|---|---|---|---|
-
-## Completed
-- 
-
-## In progress
-- 
-
-## Blocked
-- 
-
-## User decisions required
-- 
-
-## Recent outputs
-| Role | File | Status |
-|---|---|---|
+索引冲突时核对原任务、审批与证据。

@@ -1,34 +1,11 @@
-# Tool Compatibility and Adapter Policy
+# 能力与限制
 
-This repository's core is tool-neutral. Do not claim universal runtime compatibility.
+| 可用能力 | 允许的工作 | 限制 |
+|---|---|---|
+| 只读项目 | 调查、讨论、审查 | 会话中输出，不保证持久交接 |
+| 读写 Markdown | 四会话手工登记、审批与恢复 | 共享操作串行，无法提供强锁 |
+| 项目级 Skill | 按角色加载指令与资源 | 需实际检查宿主是否发现 |
+| Python 3.9+ | 本地校验、工作区摘要、领取 | 只有共用同一工具与状态目录的写入者受锁约束 |
+| 原生权限隔离 | 依宿主配置约束写权限 | 角色提示词不提供真实沙箱 |
 
-## Capability levels
-
-- Level 1 — Readable: tool can read Markdown files and follow instructions.
-- Level 2 — Skills-native: tool supports Agent Skills (`SKILL.md`) and can load skills.
-- Level 3 — Multi-agent: tool can create independent subagents/custom agents.
-- Level 4 — Isolated execution: tool supports separate worktrees/branches, permissions, or sandboxes.
-
-A tool may support some levels and not others.
-
-## Adapter policy
-
-Keep vendor-specific files under `adapters/<tool>/`. Do not put vendor-specific frontmatter, paths, or invocation syntax into the core Skill content unless required by the Agent Skills specification.
-
-Each adapter should document:
-1. Supported tool/version.
-2. Skill discovery/install path.
-3. Agent registration format.
-4. How to invoke each role.
-5. Permission/read-only behavior.
-6. Parallel execution and workspace isolation.
-7. Known limitations and manual fallback.
-
-## Generic fallback
-
-If the host cannot register agents:
-- Read the relevant `agents/*.md`.
-- Load the relevant `skills/*/SKILL.md` as working instructions.
-- Switch roles sequentially in separate conversations where possible.
-- Use project documents as the source of truth.
-- Do not claim true independent agents or permission isolation.
+单独的 worktree、容器和远程副本不自动共享未提交代码。不能以文件存在推断宿主已启用原生代理。

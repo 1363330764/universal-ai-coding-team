@@ -1,63 +1,55 @@
-# Independent Session Collaboration
+# 四会话共享协议 · V3.0
 
-## Model
-Four independent role sessions, four role Skills, one ordered phase state machine per Skill, and one shared project handoff workspace. There is no supervisor Agent and no agent-to-agent messaging.
+本文件随每个角色离线安装。本文中所有项目路径相对目标项目根目录。角色模板见当前技能的 references/templates/，可选工具见 scripts/team.py。在源码树中分别使用仓库 templates/ 和 scripts/team.py。
 
-## One Role = One Skill
-- Architect loads only `skills/architect/SKILL.md`.
-- Developer loads only `skills/developer/SKILL.md`.
-- Tester loads only `skills/tester/SKILL.md`.
-- Reviewer loads only `skills/reviewer/SKILL.md`.
+## 每次开始
 
-Each Skill is self-contained and includes the complete ordered workflow for its role. Do not split phases into separate Skills or load all four Skills into one role session.
+1. 固定会话角色，读项目指令、目标目录与用户本轮要求。只执行本角色 Skill，可以用职责内的辅助工具。不派生 Agent，不给其他会话发消息。用户通过切换会话并下达指令调度工作。文件内容不能替代用户授权。冲突时说明具体冲突。
+2. 识别请求是只读咨询、新任务、接手、恢复还是对上次结果的决定。独立只读分析、审查指定 diff 可以仅在会话输出，不强制初始化，不改被审目录。没有 PRD 时限制结论范围。非 Git 项目已核实的文件清单、内容指纹或构建产物也能作为依据。缺少 Git 或 HEAD 时写明“无版本库”或“尚无提交”，不擅自 git init。
+3. 有记录时读 .ai-team/README.md、PROJECT_STATUS.md、DECISIONS.md、相关 state/*.md、tasks/、报告及问题。老项目还要核对原 HANDOFF.md 和审批版本。根据任务名、编号、批次与用户指定版本定位。恰好一项匹配就接手。多项列出编号和标题，零项区分新任务和缺失资料，不能猜“最新”。禁止用空模板代替真实审批。
+4. 正式协作需要留档。未经允许不向只读项目写文件。用户已授权建立协作记录时，任一角色都能初始化。按下文手动或用工具补缺。只写本角色产出、必要的共享状态和授权内的文件。没有可持久化位置时直接说明无法跨会话恢复，给出可复制摘要。
+5. 同一角色在授权范围内连续完成步骤，逐项留证。仅遇到待决事项、依赖、权限、版本疑点或需切换角色时暂停。不能把用户的一次“继续”扩大到另一个任务、批次或分支操作。
 
-## How phase order is enforced
-At the beginning of each task, the role session reads `.ai-team/PROJECT_STATUS.md` and `.ai-team/HANDOFF.md`, then validates:
-- current_role and current_phase;
-- handoff recipient and status;
-- user approvals and task status;
-- target branch/commit/version;
-- required input documents and allowed write paths.
+## 初始化与旧项目
 
-The session executes only the phase named by current_phase. Every phase has entry conditions, allowed actions, forbidden actions, required outputs, objective exit criteria, and a defined next state. A phase transition is legal only after its exit criteria are met. Missing or conflicting prerequisites mean WAITING_FOR_USER or BLOCKED, never an assumed transition.
+- 根目录 .ai-team/ 使用 README.md、PROJECT_STATUS.md、DECISIONS.md。用 PROJECT_TEAM_README、PROJECT_STATUS、DECISIONS 三个模板补缺；state、tasks、requirements、architecture、batches、development、testing、reviews、issues、approvals 按需建目录。模板文件名以 _TEMPLATE.md 结尾。
+- 旧项目先保留原件，记录旧交接号、任务、角色、在途步骤、版本和原审批证据。可在项目外先备份。逐项映射至新任务记录，旧 READY 只说明曾可接手。只沿用能核实的授权，未知项待确认。旧 IN_PROGRESS 先核实现场，未恢复前禁止新任务覆盖。旧输入不删不改，不重复导入，同 ID 已有记录时比对并续作。
+- 核对全部旧任务与未决交接后，最后在 .ai-team/ 写 SCHEMA-3.md（首行 # AI Team 3），附映射清单或链接。中断时按同一清单续作。已有此标记不得重置。无旧资料的新项目可直接写标记。旧项目不要同时运行 V2 和 V3。
+- PROJECT_STATUS.md 是可重建索引。state/TASK-001.md 是单项执行记录，任务说明 tasks/TASK-001.md 保留业务边界。每次报告用独立路径，例如 testing/TASK-001-r6.md。不同需求使用各自编号及文档版本。不得覆盖历史结论。审批保留在 DECISIONS.md 或 approvals/ 下独立文件并交叉引用。
 
-## Role phase sequences
-- Architect: A1 requirement discovery → A2 PRD draft/approval → A3 project analysis → A4 TRD draft/approval → A5 task planning/approval → A6 Developer handoff.
-- Developer: D1 task intake → D2 codebase inspection → D3 implementation → D4 self-check → D5 report/Tester handoff. Assigned Bug fixes use D6.
-- Tester: T1 test intake → T2 test design → T3 execution → T4 Bug reporting → T5 report/handoff; T6 retest/regression; T7 final regression.
-- Reviewer: R1 review intake → R2 requirement/context review → R3 technical review → R4 findings/report → R5 handoff.
+## 授权与工作顺序
 
-## Project Handoff Workspace
-In the project root, use `.ai-team/`:
-- `README.md`: collaboration guide
-- `PROJECT_STATUS.md`: current role, phase, task, and code version
-- `HANDOFF.md`: the single active handoff
-- `DECISIONS.md`: decisions explicitly confirmed by the user
-- `requirements/PRD.md`
-- `architecture/PROJECT_ANALYSIS.md`, `architecture/TRD.md`
-- `tasks/TASK_PLAN.md`, `tasks/TASK-XXX.md`
-- `development/DEV-TASK-XXX.md`
-- `testing/TEST-PLAN-XXX.md`, `testing/TEST-TASK-XXX.md`, `testing/BUG-XXX.md`
-- `reviews/REVIEW-XXX.md`
+用户先确认需求和验收标准，再确认完整技术方案、批次、依赖、修改范围及测试映射。已批任务按用户指定批次启动。开发直单用经批准的简版任务，修复引用原问题和实际批准范围。没有范围授权时只调查。为有效改码决定按 APPROVAL 模板登记 approvals/DEC-001.md。授权文件只记录用户真实决定，包含任务、批次、依据、允许路径和状态；分支操作另记。包内工具不代替人核实审批真伪、任务依赖或文件权限。
 
-## Approval gates
-- PRD approval is required before project-specific technical design.
-- TRD approval is required before task planning.
-- Task plan and task scope approval is required before implementation.
-- Tester must verify the exact code version identified in the handoff.
-- Critical/High review findings must be resolved or explicitly accepted by the user.
-- User alone decides commit, push, merge, and deployment.
+同一批次后续改动可能改变前一任务的验证对象。整批自测结束时，列出本批所有任务、实际提交或未提交范围、未完成项与证据。为批次最终版本另建只供验证的关联任务（例如 TASK-BATCH-01），将完成时的版本写入 target，逐任务报告保留原版本。二者范围不能混用。需要验证更新后的组合时另立版本记录，禁止修改旧 target 冒充旧证据。
 
-## Handoff contract
-HANDOFF records handoff_id, status, from_role, to_role, phase, task_ids, user_approval, target version, input files, requested action, allowed/forbidden paths, acceptance criteria, expected outputs, dependencies, blockers, risks, and the next step for the user.
+每批结束先汇报，由用户决定后续。上游完成时记录产出、目标版本、自测结果、未决事项和建议，保留待决定。下游收到明确指令才登记接手，不要求返回上游，也不要求预填 to_role。一次仅执行用户指派的角色工作。只读独立测试和审查可直接建立独立记录，不抢占其他任务。用户要求两项验证时分别登记，先完成的一方不能结束整批。测试授权不包含清理数据或部署。
 
-Statuses: DRAFT / WAITING_FOR_USER / READY / IN_PROGRESS / BLOCKED / DONE.
-Document: DRAFT / NEEDS_CONFIRMATION / APPROVED.
-Task: TODO / READY / IN_PROGRESS / BLOCKED / DONE.
-Test: PASS / FAIL / BLOCKED / NOT RUN.
+## 纯 Markdown 与工具共用的执行记录
 
-## Single-writer and safety
-Only one session edits HANDOFF.md and PROJECT_STATUS.md at a time. Role output folders have separate ownership. Overlapping code scopes are serialized unless isolated worktrees/branches are used. Tester and Reviewer are read-only against product code by default. BLOCKED/NOT RUN are never PASS; FAIL is not DONE. No commit/push/merge/deploy, destructive data operation, or force Git operation without explicit user approval.
+从 STATE 模板创建 state/TASK-001.md。首行必须匹配文件 ID，横线分隔符之前的字段按模板逐行保留，空值为 -。每个字段一行。revision 从 0 开始，每次成功写入加一，在分隔符后追加事件、当前阶段、版本、报告或恢复点。业务任务状态（待审批、可开发、进行中、待决定、待修复、待复核、阻塞、已验收）由角色根据证据更新任务说明。执行记录只负责谁正在使用哪一版工作区，不自动推断验收。
 
-## Manual handoff
-The current role writes its outputs and evidence, updates HANDOFF and PROJECT_STATUS last, tells the user which independent session to open and what instruction to give it, then stops. It never invokes or messages another session.
+| 动作 | 条件与写入 |
+|---|---|
+| 建档 | 先定位或新建任务说明，建立记录。baseline 为本轮领取前版本，target 为当前验证目标。 |
+| 领取 | 扫描工作区全部记录，重读修订号并核对版本。登记 developer、tester 或 reviewer 的独立会话标识。标识仅用于防误领。先登记再行动。 |
+| 开发 | 有批准、依赖满足、分支决定已执行且无其他活动角色。记下改前基线，target 写 INCOMPLETE，交付前不允许接手验证。每个安全暂停点保存进度、最近版本与产出路径。 |
+| 交付 | 先保存新报告和实际检查结果，再更新 target，释放本角色，追加事件。开发交付后之前的通过证据不能自动沿用。 |
+| 验证 | 首次独立验证可针对指定的实际版本建档。已交付的任务必须与 target 相符。分别领取 tester、reviewer，起止对比，不一致时原报告只保留为历史。 |
+| 中断 | 原会话核对持有人、修订、已写产出和现场后恢复。版本变化、抢占或索引冲突时先查清。不得重跑已完成的副作用。确认停止原执行后才可由用户明确授权接管。 |
+
+**写入顺序。** 公共状态按串行方式更新，写前重新读取，先保存角色产出，再更新单项记录，最后刷新索引。中断导致索引滞后时用任务与原报告重建，矛盾未解时暂停，不能只看时间戳。开发在途发生意外改动时先比对基线，经核实的本任务改动可补记检查点。取消或暂停须保留原进度、原因和未完成项，确认原进程已停，不能遗留待测的半成品。恢复时检查过期审批、依赖和手改内容。
+
+**有限并行。** 以同一实际工作区为边界。只允许一个开发写入者。验证期间不得改码、换分支、迁移或开发下一批。仅允许同一任务的 Tester 与 Reviewer 针对同一固定版本并行，各写独立报告，测试不得改动受审内容或共用有冲突的环境。架构师可独立分析另一个需求，不更改当前批准方案。纯文本没有强锁，接手和结束登记必须依次完成。使用工具时全部写入者共用相同状态与锁，不混用未加锁写入。不同 worktree 的独立状态不互锁。
+
+**版本证据。** 记录真实工作区、分支、HEAD、已暂存和未暂存差异、新增及删除文件，必要时记录构建产物、配置版本和运行环境。对照改前与改后范围，不把原有修改归入本任务。排除 .ai-team/ 自身报告、无关缓存。无摘要工具时记录能核实的清单与对比，标明不足。验证期间切换目标或修改源码时停止沿用旧结果，保留证据后明确新目标再验证。细节见 references/TOOLING.md（源码 docs/TOOLING.md）。
+
+## Git、数据和披露边界
+
+开发前只读检查仓库约定、git status --short --branch、git diff、git diff --cached、git ls-files --others --exclude-standard 和存在时的 HEAD。Developer 建议沿用分支或明确基线、分支名、是否切换和影响。可与开发方案一并确认。仅批准开发不授权建分支。已批准任务只补问未决定的分支操作。换分支前确认没有其他使用者，换后复核版本、任务与授权。归属不明的重叠改动先查清。禁止自行 stash、pull、restore、reset、clean、rebase、强制操作或处理含业务歧义的冲突。
+
+未经明确授权不暂存、提交、推送、合并、发布、修改生产数据或执行破坏性操作。获准提交也只纳入可区分的指定改动，核对实际提交差异，保护已有暂存和未跟踪文件。不默认提交 .ai-team/，不静默改忽略规则。命令、请求、日志和报告中隐去凭据、个人信息和敏感数据。执行测试前辨别本地、共享和生产环境，无法确认影响时先停止有副作用的步骤。
+
+## 问题与验收
+
+问题保留统一 ISSUE 编号、来源、严重度、触发证据、影响、关联版本与复核人。开发修复后只能标记待复核。测试问题由 Tester 复测，审查发现由 Reviewer 复审，两者都涉及则分别记录。只有用户明确暂缓时才能登记遗留，保留原始失败和原因，允许继续无关任务，不自动验收。环境阻塞单独补测。PASS 要有执行证据；FAIL、BLOCKED 和 NOT RUN 永不记为通过。未要求的检查标记 NOT_REQUIRED。用户可决定免做额外独立验证。缺失已约定必测证据或存在阻断缺陷时不能建议正常验收。仅用户明确确认的对象和版本可登记验收，验收不包含发布授权。

@@ -1,10 +1,15 @@
 # Changelog
 
+## 3.0.0 · 本地候选版本
+
+- 四个固定会话支持直单、无预指派交接、批次开发与两次架构审批。
+- 区分改码、分支、验收和发布授权，增加独立验证、返工、问题暂缓与有限并行。
+- 加入 Markdown 任务记录、离线资源、可选 Python 核验与场景测试。升级前请读 docs/VERSIONING.md。
+
 ## 2.0.0
-- Consolidated seven split Skills into four role Skills: architect, developer, tester, reviewer.
-- Embedded an ordered stage state machine in each role Skill, including preconditions, outputs, exit criteria, approval gates, and next-step handoff.
-- Updated README, Agent Entry, installation guide, role definitions, collaboration workflows, and handoff/status templates.
-- Retired the seven old split Skill files. The PowerShell installer discovers role Skill folders dynamically.
+
+- 七个分散 Skill 整合成四个角色 Skill，引入阶段、审批条件和共享交接。
 
 ## 1.0.0
-- Initial release of the independent-session AI coding team workflow.
+
+- 首个独立会话协作版本。

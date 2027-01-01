@@ -1,44 +1,47 @@
-# INSTALL_SKILLS.md — 自助安装指南
+# 安装与升级 · V3.0
 
-本文件用于让任意 AI 编程工具把本仓库的四个角色 Skills 安装到当前项目。无需克隆整个仓库。
+## 给 AI 的安装请求
 
-仓库地址：`https://github.com/1363330764/universal-ai-coding-team`
-Skills 源目录：`skills/`
+> 请从我指定的 Universal AI Coding Team 版本按 INSTALL_SKILLS.md 安装四个项目级角色。先确定本工具的项目 Skill 目录或使用我指定的目录。只安装所需资源，不覆盖已有文件，不修改业务配置。说明实际写入路径、冲突及宿主识别证据。
 
-## 当前四个角色 Skills
-- `architect`：需求分析、PRD、项目分析、TRD、任务拆分。
-- `developer`：已批准任务开发、自测、Bug 修复。
-- `tester`：独立测试、Bug 报告、复测、回归。
-- `reviewer`：只读代码审查。
+## 离线安装
 
-每个 Skill 内含该角色的完整阶段状态机，不再拆分为多个阶段 Skill。
+成品离线包内是四个角色目录。将它们完整复制到目标技能目录，遇同名先比较。源码仓库的 skills/ 仅存角色正文，公共资源在仓库中只维护一份。不能只复制源码中的四个 SKILL.md。
 
-## 执行原则
-- 默认安装到当前项目级 Skills 目录，不做全局安装。
-- 不克隆整个仓库，不下载无关文件。
-- 只下载 `skills/<role>/SKILL.md` 及其实际引用的资源。
-- 不覆盖同名现有 Skill；冲突时比较差异并询问用户。
-- 不修改项目业务代码、配置或其他无关文件。
-- 不声称已注册/可在菜单选择，除非宿主工具已确认识别。
+在目标项目根目录执行下列一种方式。例中目标为 .agents/skills，其他宿主显式指定目标目录。
 
-## 安装步骤
-1. 确认当前项目根目录、GitHub 访问和文件写入能力。
-2. 查明当前工具官方支持的项目级 Skills 目录；不要猜测路径。
-3. 读取四个目录中的 `SKILL.md`，校验 frontmatter 的 `name` 与目录名一致且 `description` 非空。
-4. 安装到宿主原生项目级目录；保留目录名和文件名。
-5. 不安装 `agents/`、`adapters/`、`templates/`、`workflows/` 等非 Skill 目录，除非用户另行要求。
-6. 按宿主实际机制触发重新发现，并验证四个 Skill 是否可用。
-7. 报告安装路径、成功/跳过/冲突/失败数量、宿主识别证据及调用方式。
+```powershell
+& 'D:\tools\universal-ai-coding-team\scripts\install.ps1' -Target '.agents/skills'
+```
 
-## 更新已有 Skills
-1. 比较 GitHub 与本地四个角色 Skill。
-2. 展示新增、修改、删除文件及本地差异。
-3. 不静默覆盖本地修改，不删除额外文件。
-4. 用户确认后再更新。
-5. 更新后重新验证宿主识别。
+```bash
+bash /path/to/universal-ai-coding-team/scripts/install.sh --target .agents/skills
+```
 
-## 用户可直接发送的安装请求
-“请按照仓库的 `INSTALL_SKILLS.md`，把四个角色 Skills（architect、developer、tester、reviewer）安装到当前项目：`https://github.com/1363330764/universal-ai-coding-team`。不要克隆整个仓库，不要覆盖已有 Skills，不要修改项目其他文件。安装后验证宿主是否识别，并告诉我如何选择和调用。”
+仅安装开发角色可加 -Skill developer 或 --skill developer。Windows 若策略限制执行本地脚本，直接复制离线包。脚本无需 Python，不写全局配置，也不自动初始化 .ai-team/。
 
-## 重要限制
-Agent Skills 规范不保证所有宿主工具使用相同目录、自动发现、手动选择菜单或斜杠调用。必须以当前工具实际能力和官方文档为准。
+## 远程按文件安装
+
+固定同一个已核实的 tag 或 commit。每个角色 R 分别取以下文件。安装前检查角色名、版本及已有文件，任一读取失败时不要宣称完整安装。
+
+| 仓库来源 | 安装到技能目录下 |
+|---|---|
+| skills/R/SKILL.md | R/SKILL.md |
+| workflows/INDEPENDENT_SESSION_COLLABORATION.md | R/references/PROTOCOL.md |
+| docs/TOOLING.md | R/references/TOOLING.md |
+| templates/ 下所有 *_TEMPLATE.md | R/references/templates/ 同名文件 |
+| scripts/team.py | R/scripts/team.py |
+
+R 取 architect、developer、tester、reviewer。先复制依赖，最后放 SKILL.md。仅在核实脚本来源和内容后才运行。不得为安装自动复制 AGENTS.md、注册主 Agent、改动 .gitignore 或提交文件。无法写入或运行脚本的宿主可以按协议手工读取角色文档。
+
+## 验证
+
+- 对照上表逐文件核验。源码包可运行 python scripts/validate.py --installed <技能目录> 静态比对。
+- 在四个独立会话分别选择对应角色，按[示例](docs/EXAMPLES.md)试读。只要尚未在宿主中观察到角色被识别，就报告“文件已安装，宿主识别未验证”。
+- 测试只读审查不应先创建文件。需要持久交接时，确认项目允许后按共享协议初始化。无 Python 用模板即可。
+
+## 从旧版升级
+
+默认跳过已存在的角色。先在临时目录安装新版，比较差异并备份旧文件。用户明确同意后才可用 -Force 或 --force 更新同名受管文件，额外文件保留。本地改过的同名文件需先合并，强制更新会替换该文件。中断后比较全部资源，再补缺，避免混用不同协议。
+
+保留旧七个 Skill 和其他自定义资源，用户决定是否停用。先完成旧会话交接盘点，再按[共享协议](workflows/INDEPENDENT_SESSION_COLLABORATION.md)导入进行中的任务、决定和报告。未核实的旧批准不能复用。V3 不删除旧文件。详见[版本说明](docs/VERSIONING.md)。
